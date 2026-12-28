@@ -77,14 +77,10 @@ const
   Code = '''
     { Most recent 10 rates }
 
-    var selected := fRates
-      .Reverse
-      .Take(10);
+    var selected := fRates.Reverse.Take(10);
     ''';
 begin
-  var selected := fRates
-    .Reverse
-    .Take(10);
+  var selected := fRates.Reverse.Take(10);
 
   ShowDemo(selected, Code);
 end;
@@ -94,6 +90,7 @@ procedure TMainForm.btnDemo2Click(Sender: TObject);
 const
   Code = '''
     { Rates above average }
+
     var values := fRates.Map<Double>(
       function(const r: TExchangeRate): Double
       begin
