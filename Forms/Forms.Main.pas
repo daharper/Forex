@@ -148,8 +148,7 @@ const
       .Pairwise<TExchangeRate>(
         function(const previous, current: TExchangeRate): TExchangeRate
         begin
-          Result := TExchangeRate.Create(
-            current.Date, current.Rate - previous.Rate);
+          Result := TExchangeRate.Create(current.Date, current.Rate - previous.Rate);
         end);
     ''';
 begin
@@ -157,8 +156,7 @@ begin
     .Pairwise<TExchangeRate>(
       function(const previous, current: TExchangeRate): TExchangeRate
       begin
-        Result := TExchangeRate.Create(
-          current.Date, current.Rate - previous.Rate);
+        Result := TExchangeRate.Create(current.Date, current.Rate - previous.Rate);
       end);
 
   ShowDemo(changes, Code, tmLine, 'Change in GBP per EUR');
