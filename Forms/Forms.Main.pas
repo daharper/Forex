@@ -78,21 +78,11 @@ const
     { Most recent 10 rates }
 
     var selected := fRates
-      .SortBy<TDateTime>(
-        function(const r: TExchangeRate): TDateTime
-        begin
-          Result := r.Date;
-        end)
       .Reverse
       .Take(10);
     ''';
 begin
   var selected := fRates
-    .SortBy<TDateTime>(
-      function(const r: TExchangeRate): TDateTime
-      begin
-        Result := r.Date;
-      end)
     .Reverse
     .Take(10);
 
@@ -155,11 +145,6 @@ const
     { Change in GBP per EUR }
 
     var changes := fRates
-      .SortBy<TDateTime>(
-        function(const r: TExchangeRate): TDateTime
-        begin
-          Result := r.Date;
-        end)
       .Pairwise<TExchangeRate>(
         function(const previous, current: TExchangeRate): TExchangeRate
         begin
@@ -169,11 +154,6 @@ const
     ''';
 begin
   var changes := fRates
-    .SortBy<TDateTime>(
-      function(const r: TExchangeRate): TDateTime
-      begin
-        Result := r.Date;
-      end)
     .Pairwise<TExchangeRate>(
       function(const previous, current: TExchangeRate): TExchangeRate
       begin
@@ -190,13 +170,6 @@ const
   Code = '''
     { 5-observation moving average }
 
-    var sorted := fRates.SortBy<TDateTime>(
-      function(const r: TExchangeRate): TDateTime
-      begin
-        Result := r.Date;
-      end);
-
-    var span: TSpan<TExchangeRate> := sorted;
     var windows := TCx.Window<TExchangeRate>(span, 5);
 
     var smoothed := windows.Map<TExchangeRate>(
@@ -216,14 +189,7 @@ const
       end);
     ''';
 begin
-  var sorted := fRates.SortBy<TDateTime>(
-    function(const r: TExchangeRate): TDateTime
-    begin
-      Result := r.Date;
-    end);
-
-  var span: TSpan<TExchangeRate> := sorted;
-  var windows := TCx.Window<TExchangeRate>(span, 5);
+  var windows := TCx.Window<TExchangeRate>(fRates, 5);
 
   var smoothed := windows.Map<TExchangeRate>(
     function(const window: TSpan<TExchangeRate>): TExchangeRate

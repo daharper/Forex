@@ -73,6 +73,13 @@ begin
   end;
 
   var results : TSequence<TExchangeRate> := rates;
+
+  results := results.SortBy<TDateTime>(
+        function(const r: TExchangeRate): TDateTime
+        begin
+          Result := r.Date;
+        end);
+
   Result.SetSome(results);
 end;
 
