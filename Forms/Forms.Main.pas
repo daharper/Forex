@@ -179,8 +179,7 @@ const
         var source: TSource<Double> := values;
         var average := TCx.Average(source);
 
-        Result := TExchangeRate.Create(
-          window.LastItem.Date, average.Value);
+        Result := TExchangeRate.Create(window.LastItem.Date, average.Value);
       end);
     ''';
 begin
